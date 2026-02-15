@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Wisher · for a friend</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fbe9f0 0%, #ffd9e8 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        /* main card */
+        .birthday-studio {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 64px;
+            padding: 48px 40px;
+            box-shadow: 0 30px 50px -20px rgba(193, 94, 121, 0.5),
+                        0 2px 0 2px #ffffffcc;
+            border: 1px solid #ffdbdb;
+        }
+
+        .emoji-row {
+            font-size: 48px;
+            text-align: center;
+            line-height: 1.2;
+            letter-spacing: 10px;
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            text-align: center;
+            background: linear-gradient(145deg, #b34e6b, #962d4f);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 12px;
+            word-break: break-word;
+            padding: 0 6px;
+        }
+
+        .friend-name-here {
+            background: #ffffffd9;
+            border-radius: 100px;
+            padding: 16px 32px;
+            margin: 20px 0 24px;
+            border: 2px dashed #ff94b2;
+            text-align: center;
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: #a13356;
+            box-shadow: 0 8px 0 #fec5d0;
+            word-break: break-word;
+        }
+
+        .setup-area {
+            background: #ffeef4;
+            border-radius: 48px;
+            padding: 32px 28px;
+            margin-bottom: 32px;
+            border: 1px solid #ffb7cb;
+        }
+
+        .setup-area label {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: #761f40;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .friend-input-group {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+
+        #friendNameInput {
+            flex: 2 1 250px;
+            padding: 18px 24px;
+            border-radius: 60px;
+            border: 2px solid #ffa5c0;
+            background: white;
+            font-size: 1.2rem;
+            outline: none;
+            transition: 0.15s;
+            font-weight: 500;
+        }
+
+        #friendNameInput:focus {
+            border-color: #d43f73;
+            box-shadow: 0 0 0 4px #fec7da;
+        }
+
+        .btn-primary {
+            background: #ff80a5;
+            border: none;
+            color: white;
+            font-weight: 700;
+            font-size: 1.3rem;
+            padding: 18px 32px;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #b13b60;
+            transition: all 0.12s;
+            border: 2px solid #ffc2d6;
+            letter-spacing: 0.5px;
+            flex: 1 0 auto;
+        }
+
+        .btn-primary:hover {
+            background: #ff9bb9;
+            transform: translateY(-3px);
+            box-shadow: 0 9px 0 #b13b60, 0 12px 20px #fba5c0;
+        }
+
+        .btn-primary:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #b13b60;
+        }
+
+        /* personal message preview */
+        .personal-message-box {
+            background: #fce2ec;
+            border-radius: 48px;
+            padding: 36px 30px;
+            margin: 40px 0 32px;
+            text-align: center;
+            border: 3px solid #ffa5bd;
+        }
+
+        .personal-message-box p {
+            font-size: 1.7rem;
+            font-weight: 500;
+            color: #2e1520;
+            line-height: 1.5;
+        }
+
+        .personal-message-box .friendPlaceholder {
+            font-weight: 800;
+            background: white;
+            padding: 6px 18px;
+            border-radius: 50px;
+            display: inline-block;
+            color: #c2184b;
+        }
+
+        .signature-note {
+            margin-top: 24px;
+            font-size: 1.3rem;
+            color: #884963;
+            font-style: italic;
+        }
+
+        /* wishes wall */
+        .wishes-wall {
+            background: #ffffffdd;
+            backdrop-filter: blur(4px);
+            border-radius: 56px;
+            padding: 40px 30px;
+            border: 1px solid #ffc1d4;
+        }
+
+        .wall-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .wall-header h2 {
+            font-size: 2rem;
+            color: #892e4d;
+            font-weight: 700;
+        }
+
+        .form-card {
+            background: #fceff4;
+            border-radius: 40px;
+            padding: 28px 24px;
+            margin: 28px 0;
+        }
+
+        .form-row {
+            margin-bottom: 20px;
+        }
+
+        .form-row label {
+            font-weight: 600;
+            color: #a03358;
+            display: block;
+            margin-bottom: 6px;
+            font-size: 1.1rem;
+            padding-left: 10px;
+        }
+
+        .form-row input, .form-row textarea {
+            width: 100%;
+            padding: 16px 22px;
+            border-radius: 40px;
+            border: 2px solid #ffb6cf;
+            background: white;
+            font-size: 1.1rem;
+            outline: none;
+            transition: 0.1s;
+            font-family: inherit;
+        }
+
+        .form-row textarea {
+            resize: vertical;
+        }
+
+        .form-row input:focus, .form-row textarea:focus {
+            border-color: #f25987;
+            box-shadow: 0 0 0 3px #ffd0df;
+        }
+
+        .btn-add-wish {
+            background: #fe91b3;
+            color: white;
+            border: none;
+            font-weight: 700;
+            font-size: 1.4rem;
+            padding: 16px 32px;
+            border-radius: 60px;
+            width: 100%;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #aa385b;
+            transition: 0.1s;
+            border: 2px solid #ffbfd5;
+        }
+
+        .btn-add-wish:hover {
+            background: #ffa9c7;
+            transform: scale(1.01);
+            box-shadow: 0 7px 0 #aa385b;
+        }
+
+        .wishes-list {
+            margin-top: 32px;
+        }
+
+        .wishes-list h3 {
+            font-size: 1.8rem;
+            color: #6f324b;
+            margin-bottom: 16px;
+        }
+
+        #wishesContainer {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .wish-item {
+            background: white;
+            padding: 24px 28px;
+            border-radius: 40px;
+            border-left: 14px solid #fc9cbb;
+            box-shadow: 0 6px 14px #facfdf;
+        }
+
+        .wish-author {
+            font-weight: 800;
+            color: #ab265b;
+            font-size: 1.2rem;
+            margin-bottom: 6px;
+        }
+
+        .wish-message {
+            font-size: 1.2rem;
+            color: #28231f;
+            line-height: 1.5;
+            word-wrap: break-word;
+        }
+
+        .empty-wishes {
+            background: #ffe1ec;
+            border-radius: 60px;
+            padding: 36px 20px;
+            text-align: center;
+            color: #b75b7a;
+            font-size: 1.4rem;
+            font-style: italic;
+            border: 2px dashed #ff98b7;
+        }
+
+        .footer-note {
+            margin-top: 36px;
+            text-align: center;
+            color: #b77f93;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="birthday-studio">
+    <div class="emoji-row">🎁 🎂 🎈</div>
+    <h1>birthday wishes studio</h1>
+    
+    <!-- friend name setup: for YOUR friend -->
+    <div class="setup-area">
+        <label>✨ your friend's name ✨</label>
+        <div class="friend-input-group">
+            <input type="text" id="friendNameInput" placeholder="e.g., Sarah, Michael, Lisa ..." value="Alex">
+            <button class="btn-primary" id="setFriendBtn">set friend</button>
+        </div>
+    </div>
+
+    <!-- dynamic personal message – changes with friend's name -->
+    <div class="personal-message-box" id="personalMessageBox">
+        <p>
+            🎂 Happy birthday to you, 
+            <span class="friendPlaceholder" id="friendNameDisplay">Alex</span>! 🎂
+        </p>
+        <p style="font-size: 1.3rem; margin-top: 16px;">
+            Hope your day is filled with joy, laughter, and the warmest wishes.
+        </p>
+        <div class="signature-note">— from your friends who care 💝</div>
+    </div>
+
+    <!-- main wishes wall (interactive) -->
+    <div class="wishes-wall">
+        <div class="wall-header">
+            <h2>📬 leave a wish for <span id="wallFriendName">Alex</span></h2>
+        </div>
+
+        <!-- add wish form -->
+        <div class="form-card">
+            <div class="form-row">
+                <label>your name</label>
+                <input type="text" id="wisherNameInput" placeholder="e.g. Jamie">
+            </div>
+            <div class="form-row">
+                <label>your birthday message</label>
+                <textarea id="wishMessageInput" rows="2" placeholder="Happy birthday! Hope you get lots of cake ..."></textarea>
+            </div>
+            <button class="btn-add-wish" id="addWishBtn">💬 add wish</button>
+        </div>
+
+        <!-- list of wishes -->
+        <div class="wishes-list">
+            <h3>💕 friends' wishes</h3>
+            <div id="wishesContainer">
+                <!-- dynamic from javascript -->
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-note">
+        🌟 create a special page for every friend · every birthday 🌟
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ------------------------------------------------
+        // BIRTHDAY WISHER FOR FRIENDS – fully client-side, uses localStorage per friend
+        // ------------------------------------------------
+        
+        // current active friend (default)
+        let currentFriend = 'Alex';
+
+        // DOM elements
+        const friendNameInput = document.getElementById('friendNameInput');
+        const setFriendBtn = document.getElementById('setFriendBtn');
+        const friendNameDisplay = document.getElementById('friendNameDisplay');
+        const wallFriendNameSpan = document.getElementById('wallFriendName');
+        const wisherNameInput = document.getElementById('wisherNameInput');
+        const wishMessageInput = document.getElementById('wishMessageInput');
+        const addWishBtn = document.getElementById('addWishBtn');
+        const wishesContainer = document.getElementById('wishesContainer');
+
+        // Helper: localStorage key for the current friend (sanitized)
+        function getStorageKey() {
+            const friendKey = currentFriend.trim().toLowerCase().replace(/\s+/g, '-') || 'friend';
+            return `birthday_wishes_${friendKey}`;
+        }
+
+        // Load wishes for current friend from localStorage
+        function loadWishesForCurrentFriend() {
+            const key = getStorageKey();
+            const stored = localStorage.getItem(key);
+            if (stored) {
+                try {
+                    return JSON.parse(stored);
+                } catch (e) {
+                    return []; // fallback
+                }
+            }
+            // if no wishes yet, return an empty array (or example? but better empty)
+            return [];
+        }
+
+        // Save wishes array for current friend
+        function saveWishes(wishesArray) {
+            const key = getStorageKey();
+            localStorage.setItem(key, JSON.stringify(wishesArray));
+        }
+
+        // Render wishes for current friend
+        function renderWishes() {
+            const wishes = loadWishesForCurrentFriend();
+
+            if (!wishesContainer) return;
+
+            if (wishes.length === 0) {
+                wishesContainer.innerHTML = `<div class="empty-wishes">✨ no wishes yet. be the first to wish ${escapeHtml(currentFriend)}! ✨</div>`;
+                return;
+            }
+
+            // show newest first (reverse order)
+            let html = '';
+            wishes.slice().reverse().forEach(w => {
+                const safeName = escapeHtml(w.name) || 'Anonymous';
+                const safeMsg = escapeHtml(w.message);
+                html += `
+                    <div class="wish-item">
+                        <div class="wish-author">💬 ${safeName}</div>
+                        <div class="wish-message">${safeMsg}</div>
+                    </div>
+                `;
+            });
+            wishesContainer.innerHTML = html;
+        }
+
+        // escape helper
+        function escapeHtml(unsafe) {
+            if (!unsafe) return '';
+            return unsafe
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // Update UI with current friend name
+        function updateFriendUI() {
+            friendNameDisplay.textContent = currentFriend;
+            wallFriendNameSpan.textContent = currentFriend;
+            // update personal message box (already using .friendPlaceholder via textContent)
+            // re-render wishes for this friend
+            renderWishes();
+        }
+
+        // Set new friend from input
+        function setNewFriend() {
+            let newName = friendNameInput.value.trim();
+            if (newName === '') {
+                alert('please enter a friend name!');
+                return;
+            }
+            currentFriend = newName;
+            updateFriendUI();
+            // also clear the wish fields? not necessary, but friendly
+            wisherNameInput.value = '';
+            wishMessageInput.value = '';
+        }
+
+        // Add a new wish for the current friend
+        function addWish() {
+            const wisher = wisherNameInput.value.trim();
+            const message = wishMessageInput.value.trim();
+
+            if (!wisher || !message) {
+                alert('please enter both your name and a birthday wish 💕');
+                return;
+            }
+
+            // get current wishes
+            const wishes = loadWishesForCurrentFriend();
+            // add new wish (object)
+            wishes.push({ name: wisher, message: message });
+            // save
+            saveWishes(wishes);
+            // re-render
+            renderWishes();
+
+            // clear inputs
+            wisherNameInput.value = '';
+            wishMessageInput.value = '';
+
+            // tiny feedback
+            addWishBtn.style.transform = 'scale(0.98)';
+            setTimeout(() => addWishBtn.style.transform = '', 120);
+        }
+
+        // Event listeners
+        setFriendBtn.addEventListener('click', setNewFriend);
+
+        addWishBtn.addEventListener('click', addWish);
+
+        // optional: press Enter in message field to send (but not shift+enter)
+        wishMessageInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                addWish();
+            }
+        });
+
+        // also if you hit enter on friend input? we'll not, to avoid accidental
+        friendNameInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                setNewFriend();
+            }
+        });
+
+        // initialize with default name "Alex"
+        // but input field already has "Alex" as value. make sure it's synced
+        friendNameInput.value = 'Alex';   // default
+        setNewFriend();  // sets currentFriend = 'Alex', updates UI and loads wishes
+
+        // now friend is alex, and if alex has existing wishes in localStorage they show up
+        // also we can add a reset for demo if needed, but not necessary.
+        // everything works per friend.
+
+        // for debugging: you can clear all by going to dev tools, but we keep it clean.
+
+        // add a little extra: if they change friend and want to see wishes, it's automatic
+        // also ensure friend name updates in personal message box (already done in updateFriendUI)
+        // also update title maybe
+        function updateTitle() {
+            document.title = `Birthday · ${currentFriend}`;
+        }
+        // override updateFriendUI to include title
+        const originalUpdate = updateFriendUI;
+        updateFriendUI = function() {
+            originalUpdate();
+            updateTitle();
+        };
+        updateFriendUI(); // call once
+
+    })();
+</script>
+
+<!-- tiny responsive polish -->
+<style>
+    @media (max-width: 550px) {
+        .birthday-studio { padding: 30px 20px; }
+        h1 { font-size: 2rem; }
+        .friend-name-here { font-size: 1.8rem; }
+        .personal-message-box p { font-size: 1.3rem; }
+        .btn-primary { font-size: 1.2rem; padding: 16px 24px; }
+        .wall-header h2 { font-size: 1.6rem; }
+    }
+</style>
+</body>
+</html>
